@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-primary: #173D27;
+  --brand-primary-dark: #0F2B1B;
+  --brand-bg: #FAF8EF;
+  --brand-surface: #F2EFE2;
+  --brand-accent: #D4E83F;
+  --brand-accent-hover: #C6DC2D;
+  --brand-green: #83A82E;
+  --brand-text: #173D27;
+  --brand-muted: #4A5D50;
+  --brand-border: #DDD9C6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #173D27;
+  --color-primary-dark: #0F2B1B;
+  --color-cream: #FAF8EF;
+  --color-cream-soft: #F2EFE2;
+  --color-accent: #D4E83F;
+  --color-accent-hover: #C6DC2D;
+  --color-leaf: #83A82E;
+  --color-ink: #173D27;
+  --color-muted: #4A5D50;
+  --color-line: #DDD9C6;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAF8EF;
+  color: #173D27;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 700ms once-per-session logo entrance animation */
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-logo-once {
+  animation: logoReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-logo-once {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
